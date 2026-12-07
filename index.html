@@ -2,6 +2,7 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Portal TIC – Prof. Renato</title>
@@ -195,6 +196,11 @@
       transform: scale(1.08);
     }
 
+    /* Botão das notas, ao lado do botão de submissão */
+    .fab-notas {
+      left: 90px;
+    }
+
     .archive-panel {
       position: fixed;
       bottom: 90px;
@@ -382,14 +388,18 @@
     🗂️
   </button>
 
-  <button class="fab-left" onclick="toggleSubmissao()" aria-label="Submeter trabalho" title="Submeter trabalho">
+  <button class="fab-left fab-notas" onclick="toggleModal('notas.html')" aria-label="Ver notas" title="Ver notas">
+    📝
+  </button>
+
+  <button class="fab-left" onclick="toggleModal('submission.html')" aria-label="Submeter trabalho" title="Submeter trabalho">
     📤
   </button>
 
-  <!-- Modal de submissão de trabalhos -->
+  <!-- Modal de submissão de trabalhos e de notas -->
   <div class="modal-overlay" id="submissaoOverlay">
     <div class="modal-box">
-      <button class="modal-close" onclick="toggleSubmissao()" aria-label="Fechar">✕</button>
+      <button class="modal-close" onclick="toggleModal()" aria-label="Fechar">✕</button>
       <iframe id="submissaoFrame" src="about:blank"></iframe>
     </div>
   </div>
@@ -412,14 +422,15 @@
       document.getElementById("archivePanel").classList.toggle("open");
     }
 
-    function toggleSubmissao() {
+    // Abre o modal com a página indicada, ou fecha-o se já estiver aberto (sem URL)
+    function toggleModal(url) {
       const overlay = document.getElementById("submissaoOverlay");
       const frame = document.getElementById("submissaoFrame");
       const isOpen = overlay.classList.toggle("open");
 
       if (isOpen) {
         // só carrega o iframe quando abre, para não gastar recursos à toa
-        frame.src = "submission.html";
+        frame.src = url;
       } else {
         frame.src = "about:blank";
       }
@@ -427,7 +438,7 @@
 
     // Fecha o modal ao clicar fora da caixa (no fundo escuro)
     document.getElementById("submissaoOverlay").addEventListener("click", function (e) {
-      if (e.target === this) toggleSubmissao();
+      if (e.target === this) toggleModal();
     });
 
     // Fecha o painel se clicares fora dele

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>As minhas notas – Portal TIC</title>
+
+  <style>
+    :root {
+      --bg-main: radial-gradient(circle at top, #1f2933, #0b0f14);
+      --bg-card: linear-gradient(145deg, #111827, #0b1220);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: 14,165,233;
+    }
+
+    body.light {
+      --bg-main: linear-gradient(135deg, #f5f7fa, #e5eaf2);
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+    }
+
+    [hidden] { display: none !important; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 16px 10px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin: 0;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    a.voltar {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid rgba(148,163,184,0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    a.voltar:hover {
+      color: var(--text-main);
+      border-color: rgba(148,163,184,0.6);
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin: 16px 0 6px;
+    }
+
+    label:first-child { margin-top: 0; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(148,163,184,0.08);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: rgb(var(--accent));
+    }
+
+    .btn-principal {
+      margin-top: 22px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background: rgb(var(--accent));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-principal:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    .status.error { color: #ef4444; }
+
+    .aluno {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .aluno .turma {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .resultados {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nota-item {
+      background: rgba(148,163,184,0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nota-item .info {
+      min-width: 0;
+    }
+
+    .nota-item .trabalho {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .nota-item .meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nota-item .comentario {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .nota-item .valor {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: rgb(var(--accent));
+      flex-shrink: 0;
+    }
+
+    .vazio {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>📝 As minhas notas</h1>
+    <p>Escreve o código que o professor te indicou</p>
+    <a class="voltar" href="index.html" target="_top">← Voltar ao Portal</a>
+  </header>
+
+  <main>
+    <div class="card">
+      <form id="notasForm" autocomplete="off">
+        <label for="numero">Código</label>
+        <input type="text" id="numero" required autocomplete="off" placeholder="Código">
+
+        <button type="submit" class="btn-principal" id="btnVer">Ver notas</button>
+        <div class="status" id="status" aria-live="polite"></div>
+      </form>
+
+      <div class="aluno" id="aluno" hidden></div>
+      <div class="resultados" id="resultados"></div>
+    </div>
+  </main>
+
+  <script>
+    // Mesmo URL do Apps Script usado em submission.html
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW6aiQSyx5XbSLYXR_LJjN_THXtg5S8X4I2wYptEJqqPh9AEdFJ7egbFI4EbYPG6mFPQ/exec";
+
+    const body = document.body;
+    if (localStorage.getItem("theme") === "light") body.classList.add("light");
+
+    const form = document.getElementById("notasForm");
+    const numeroInput = document.getElementById("numero");
+    const btnVer = document.getElementById("btnVer");
+    const status = document.getElementById("status");
+    const aluno = document.getElementById("aluno");
+    const resultados = document.getElementById("resultados");
+
+    function mostrarErro(mensagem) {
+      status.textContent = "❌ " + mensagem;
+      status.className = "status error";
+    }
+
+    function limparEstado() {
+      status.textContent = "";
+      status.className = "status";
+      aluno.hidden = true;
+      aluno.innerHTML = "";
+      resultados.innerHTML = "";
+    }
+
+    function mostrarAluno(dados) {
+      const nome = document.createElement("strong");
+      nome.textContent = "Olá, " + dados.nome + "!";
+      const turma = document.createElement("span");
+      turma.className = "turma";
+      turma.textContent = dados.turma;
+      aluno.appendChild(nome);
+      aluno.appendChild(turma);
+      aluno.hidden = false;
+    }
+
+    function mostrarNotas(notas) {
+      if (notas.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.className = "vazio";
+        vazio.textContent = "Ainda não tens notas registadas.";
+        resultados.appendChild(vazio);
+        return;
+      }
+
+      notas.forEach((n) => {
+        const item = document.createElement("div");
+        item.className = "nota-item";
+
+        const info = document.createElement("div");
+        info.className = "info";
+
+        const trabalho = document.createElement("div");
+        trabalho.className = "trabalho";
+        trabalho.textContent = n.trabalho;
+        info.appendChild(trabalho);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = [n.disciplina, n.data].filter(Boolean).join(" · ");
+        info.appendChild(meta);
+
+        if (n.comentario) {
+          const comentario = document.createElement("div");
+          comentario.className = "comentario";
+          comentario.textContent = n.comentario;
+          info.appendChild(comentario);
+        }
+
+        const valor = document.createElement("div");
+        valor.className = "valor";
+        valor.textContent = n.nota !== "" ? n.nota : "—";
+
+        item.appendChild(info);
+        item.appendChild(valor);
+        resultados.appendChild(item);
+      });
+    }
+
+    // Limpa o código e as notas depois de 2 minutos sem atividade
+    const TEMPO_LIMPEZA_MS = 2 * 60 * 1000;
+    let temporizadorLimpeza = null;
+
+    function limparTudo() {
+      numeroInput.value = "";
+      limparEstado();
+    }
+
+    function agendarLimpeza() {
+      clearTimeout(temporizadorLimpeza);
+      temporizadorLimpeza = setTimeout(limparTudo, TEMPO_LIMPEZA_MS);
+    }
+
+    function reiniciarSeHouverResultados() {
+      if (!aluno.hidden || resultados.children.length > 0) agendarLimpeza();
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      limparEstado();
+      btnVer.disabled = true;
+      btnVer.textContent = "A procurar...";
+
+      try {
+        const params = new URLSearchParams({
+          acao: "notas",
+          numero: numeroInput.value
+        });
+        const resposta = await fetch(`${SCRIPT_URL}?${params.toString()}`);
+        const dados = await resposta.json();
+
+        if (!dados.success) throw new Error(dados.error);
+        mostrarAluno(dados.aluno);
+        mostrarNotas(dados.notas);
+        agendarLimpeza();
+      } catch (err) {
+        mostrarErro(err.message);
+      } finally {
+        // O código nunca fica escrito no campo depois de uma consulta
+        numeroInput.value = "";
+        btnVer.disabled = false;
+        btnVer.textContent = "Ver notas";
+      }
+    });
+
+    // Qualquer toque ou tecla adia a limpeza enquanto houver notas no ecrã
+    document.addEventListener("pointerdown", reiniciarSeHouverResultados);
+    document.addEventListener("keydown", reiniciarSeHouverResultados);
+  </script>
+</body>
+</html>
